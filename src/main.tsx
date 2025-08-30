@@ -1,10 +1,18 @@
-import React from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
-import App from './App'
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { MantineProvider } from "@mantine/core";
+import { Notifications } from "@mantine/notifications";
+import "@mantine/core/styles.css";
+import "@mantine/notifications/styles.css";
 
-createRoot(document.getElementById('root')!).render(
-  <BrowserRouter>
-    <App />
-  </BrowserRouter>
-)
+import App from "./App";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <MantineProvider defaultColorScheme="auto">
+    <Notifications position="top-right" />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </MantineProvider>,
+);
